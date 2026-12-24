@@ -1,13 +1,16 @@
 """Deterministic entry writer for the make.fun image-prompt bounty.
 
 Writes a two-line UTF-8 text to /output/entry.txt: line one is a reusable
-image-generation prompt, line two names the one concrete visual detail it
-forces. The whole text stays within the 1-140 character gate.
+image-generation prompt that works for any subject, line two names the one
+concrete visual detail it forces. The whole text stays within the 1-140
+character gate, with a newline between the lines and no trailing newline.
 """
 
 import os
 
-ENTRY = "Any subject in soft window light, off-center, chipped enamel mug on the near edge, muted colors, film grain\nChipped enamel mug"
+LINE_ONE = "Any subject in soft window light, off-center, chipped enamel mug on the near edge, muted colors, film grain"
+LINE_TWO = "Chipped enamel mug"
+ENTRY = LINE_ONE + "\n" + LINE_TWO
 
 
 def validate_entry(text):
@@ -23,11 +26,16 @@ def validate_entry(text):
     return text
 
 
+def checked_entry():
+    """Return the entry after passing it through the gate checks."""
+    return validate_entry(ENTRY)
+
+
 def main():
-    validate_entry(ENTRY)
+    entry = checked_entry()
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
-        f.write(ENTRY)
+        f.write(entry)
     os.chmod("/output/entry.txt", 0o644)
 
 
