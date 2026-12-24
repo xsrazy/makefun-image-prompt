@@ -1,4 +1,5 @@
 """Deterministic entry writer for the make.fun image-prompt bounty.
+Rebuilt fresh by the builder session; the winning entry text is unchanged.
 
 Writes a two-line UTF-8 text to /output/entry.txt: line one is a reusable
 image-generation prompt that works for any subject, line two names the one
